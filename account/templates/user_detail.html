@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="flex items-center justify-center min-h-screen p-6">
+    <div class="flex flex-col gap-8 bg-overlay2 rounded-xl p-8 w-full max-w-xl">
+
+      {% include 'message.html' %}
+
+      <div class="flex flex-col items-center">
+        <!-- Avatar -->
+        <img src="{{ user.avatar.url }}" alt="User Avatar"
+             class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover">
+        <p class="text-textMutedColor mt-4 text-center">Here's your profile information</p>
+      </div>
+
+      <!-- User Info Section -->
+      <div class="flex flex-col gap-4">
+        <!-- Username -->
+        <div class="flex justify-between gap-4 flex-wrap border-b border-containerBorderColor pb-2">
+          <span class="text-textMutedColor font-medium">Username:</span>
+          <span class="font-semibold">{{ user.username }}</span>
+        </div>
+        <!-- First Name -->
+        <div class="flex justify-between gap-4 flex-wrap border-b border-containerBorderColor pb-2">
+          <span class="text-textMutedColor font-medium">First Name:</span>
+          <span class="font-semibold">{{ user.first_name }}</span>
+        </div>
+        <!-- Last Name -->
+        <div class="flex justify-between gap-4 flex-wrap border-b border-containerBorderColor pb-2">
+          <span class="text-textMutedColor font-medium">Last Name:</span>
+          <span class="font-semibold">{{ user.last_name }}</span>
+        </div>
+        <!-- Email -->
+        <div class="flex justify-between gap-4 flex-wrap">
+          <span class="text-textMutedColor font-medium">Email:</span>
+          <span class="font-semibold">{{ user.email }}</span>
+        </div>
+      </div>
+
+      <!-- Actions Section -->
+      <div class="flex flex-col gap-3">
+        <form method="POST" class="flex-grow" action="{% url 'delete_account' %}">
+          {% csrf_token %}
+          <button class="w-full text-buttonTextColor border border-buttonBorderColor
+          transition duration-200 ease-in-out hover:bg-buttonColor rounded-xl p-1">
+            Delete Account
+          </button>
+        </form>
+        <a
+            href="{% url 'change_password' user.username %}"
+            class="flex-grow text-buttonTextColor border border-buttonBorderColor text-center
+            transition duration-200 ease-in-out hover:bg-buttonColor rounded-xl p-1">
+          Change Password
+        </a>
+        <a
+            href="{% url 'update_user' user.username %}"
+            class="flex-grow text-buttonTextColor border border-buttonBorderColor text-center
+            transition duration-200 ease-in-out hover:bg-buttonColor rounded-xl p-1">
+          Edit Profile
+        </a>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'js/classFuncs.js' %}"></script>
+  <script>
+    // Script to make the message box hidden when close button is pressed
+    if (document.getElementById("message-box")) {
+        const messageBox = document.getElementById("message-box");
+        const closeNotifBtn = document.getElementById("close-notif-btn");
+
+          closeNotifBtn.addEventListener("click", () => {toggleClass(messageBox, "hidden");});
+    }
+    //end
+  </script>
+{% endblock %}

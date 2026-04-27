@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+  {% include 'nav.html' %}
+
+  <div class="flex flex-col gap-3 mt-3">
+    {% include 'media_card.html' %}
+    {% include 'review.html' %}
+  </div>
+
+  <script src="{% static 'js/classFuncs.js' %}"></script>
+  <script>
+    // Script to make the message box hidden when close button is pressed
+    if (document.getElementById("message-box")) {
+        const messageBox = document.getElementById("message-box");
+        const closeNotifBtn = document.getElementById("close-notif-btn");
+
+          closeNotifBtn.addEventListener("click", () => {toggleClass(messageBox, "hidden");});
+    }
+    //end
+
+    // Script for handling the SideMenu
+    const sideMenu = document.getElementById('side-menu')
+    const hamburgerBtn = document.getElementById('hamburger-btn')
+    const closeMenuBtn = document.getElementById('close-menu-btn')
+    const backDrop = document.getElementById('backdrop')
+
+    const navList = document.getElementById('nav-list')
+
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', () => {
+          removeClass(sideMenu, 'translate-x-full')
+          removeClass(backDrop, 'opacity-0')
+          addClass(navList, 'hidden')
+      })
+    }
+
+    if (closeMenuBtn){
+      closeMenuBtn.addEventListener('click', () => {
+          addClass(sideMenu, 'translate-x-full')
+          addClass(backDrop, 'opacity-0')
+          removeClass(navList, 'hidden')
+      })
+    }
+    //end
+  </script>
+
+{% endblock %}

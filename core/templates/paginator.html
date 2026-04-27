@@ -1,0 +1,48 @@
+<div class="flex gap-2">
+  {% if has_previous %}
+    {% if query_params %}
+      <a href="?page=1&{{ query_params }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">First</a>
+      <a href="?page={{ current_page|add:"-1" }}&{{ query_params }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Previous</a>
+    {% else %}
+      <a href="?page=1" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">First</a>
+      <a href="?page={{ current_page|add:"-1" }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Previous</a>
+    {% endif %}
+
+  {% else %}
+    <span class="px-2 py-1 sm:px-4 sm:py-2 text-textMutedColor bg-buttonColor3 border
+    border-buttonBorderColor rounded-xl cursor-not-allowed">First</span>
+    <span class="px-2 py-1 sm:px-4 sm:py-2 text-textMutedColor bg-buttonColor3 border
+    border-buttonBorderColor rounded-xl cursor-not-allowed">Previous</span>
+  {% endif %}
+</div>
+
+<div class="text-center px-2 py-1 sm:px-4 sm:py-2 font-semibold
+bg-overlay border-[1.5px] border-containerBorderColor rounded">
+  <span>Page</span>
+  <span class="whitespace-nowrap">{{ current_page }} of {{ total_pages }}</span>
+</div>
+
+<div class="flex gap-2">
+  {% if has_next %}
+    {% if query_params %}
+      <a href="?page={{ current_page|add:"1" }}&{{ query_params }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Next</a>
+      <a href="?page={{ total_pages }}&{{ query_params }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Last</a>
+    {% else %}
+      <a href="?page={{ current_page|add:"1" }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Next</a>
+      <a href="?page={{ total_pages }}" class="px-2 py-1 sm:px-4 sm:py-2 text-buttonTextColor bg-buttonColor3
+      border-[1.5px] border-buttonBorderColor2 rounded-xl">Last</a>
+    {% endif %}
+  {% else %}
+    <span class="px-2 py-1 sm:px-4 sm:py-2 text-textMutedColor bg-buttonColor3 border
+    border-buttonBorderColor rounded-xl cursor-not-allowed">Next</span>
+    <span class="px-2 py-1 sm:px-4 sm:py-2 text-textMutedColor bg-buttonColor3 border
+    border-buttonBorderColor rounded-xl cursor-not-allowed">Last</span>
+  {% endif %}
+</div>

@@ -1,0 +1,146 @@
+{% load static %}
+
+<nav class="flex items-center justify-between bg-overlay p-2">
+  <!-- Logo Image -->
+  <a href="/" class="flex-shrink-0">
+    <img
+      class="h-[65px] sm:h-[70px]"
+      src="{% static 'pics/logo.png' %}"
+      alt="the image of the logo"
+    />
+  </a>
+  {% if request.user.is_authenticated %}
+    <div class="flex items-center gap-4">
+      <!-- Navigation Links -->
+      <ul id="nav-list" class="max-xs:hidden flex flex-row-reverse items-center gap-3 text-linkColor2">
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a href="/">Home</a>
+        </li>
+
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a href="{% url 'logout' %}">Logout</a>
+        </li>
+      </ul>
+
+      <!-- Profile Image -->
+      <a href="{% url 'user_detail' request.user.username %}">
+        <img
+          src="{{ request.user.avatar.url }}"
+          class="flex w-10 h-10 rounded-full items-center object-cover flex-shrink-0"
+          alt="The image of the user"
+        />
+      </a>
+
+      <!-- hamburger button -->
+      <button
+        id="hamburger-btn"
+        class="max-xs:block hidden focus:outline-none text-buttonTextColor"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="w-6 h-6 text-iconColor2"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16 M4 12h16 M4 18h16"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sliding Menu -->
+    <div
+      id="side-menu"
+      class="fixed top-0 right-0 z-50 grid auto-rows-min gap-6 bg-overlay2 w-[180px] h-[100%] p-2
+      transform translate-x-full transition-transform duration-300 ease-in-out"
+    >
+      <div class="flex flex-col items-center gap-2">
+        <img
+          src="{{ request.user.avatar.url }}"
+          class="flex w-14 h-14 rounded-full items-center object-cover flex-shrink-0"
+          alt="The image of the user"
+        />
+
+        <a href="{% url 'user_detail' request.user.username %}" class="flex hover:text-linkHoverColor text-linkColor2">
+          <span class="w-min text-center">{{ request.user.first_name }} {{ request.user.last_name }}</span>
+        </a>
+      </div>
+
+      <hr class="border border-separatorColor self-stretch" />
+
+      <ul class="grid auto-rows-min gap-5 justify-items-end text-linkColor2">
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a class="flex flex-row-reverse gap-1" href="/">
+            <svg class="w-6 h-6 text-iconColor2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/>
+            </svg>
+            Home
+          </a>
+        </li>
+
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a class="flex flex-row-reverse gap-1" href="{% url 'logout' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-iconColor2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17l5-5m0 0l-5-5m5 5H6" />
+            </svg>
+            Logout
+          </a>
+        </li>
+      </ul>
+
+      <button id="close-menu-btn" class="absolute top-2 left-2 text-buttonTextColor
+      hover:scale-110 transition duration-200">
+        <svg
+          class="h-6 w-6 text-iconColor2"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M6 6L18 18M6 18L18 6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Backdrop -->
+    <div
+      id="backdrop"
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 pointer-events-none
+      opacity-0 transition-opacity duration-200"
+    ></div>
+
+  {% else %}
+    <div>
+      <!-- Navigation Links -->
+      <ul id="nav-list" class="flex flex-row-reverse gap-3 xxs:gap-5 text-linkColor2">
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a class="flex flex-row-reverse gap-1 xxs:gap-2" href="{% url 'login' %}">
+            <svg class="w-6 h-6 text-iconColor2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H4m12 0-4 4m4-4-4-4m3-4h2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2"/>
+            </svg>
+            Login
+          </a>
+        </li>
+        <li class="hover:text-linkHoverColor transition duration-200">
+          <a class="flex flex-row-reverse gap-1 xxs:gap-2" href="{% url 'register' %}">
+            <svg class="w-6 h-6 text-iconColor2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+            </svg>
+            Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  {% endif %}
+</nav>

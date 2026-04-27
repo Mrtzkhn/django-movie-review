@@ -1,0 +1,154 @@
+<!-- Form for searching movies or series -->
+<form method="post" class="flex flex-col gap-9">
+  {% csrf_token %}
+
+  <div class="flex flex-col gap-9
+  xxs-lg:grid xxs-lg:grid-rows-3 xxs-lg:grid-cols-2 xxs-lg:items-center xxs-lg:gap-5">
+
+    <!-- Type selection field (Movie or Serial) -->
+    <div class="flex gap-3">
+      <div>{{ form.type.label }}</div>
+      <div class="hidden">{{ form.type }}</div>
+
+      <div class="flex gap-1 w-full">
+        <!-- Buttons for Movie and Serial selection -->
+        <button
+          id="movie"
+          type="button"
+          class="hidden flex-1 min-w-[60px] p-0.5 rounded-2xl hover:scale-105 text-buttonTextColor
+          bg-buttonColor3 border border-buttonBorderColor transition duration-300"
+        >
+          Movie
+        </button>
+        <button
+          id="serial"
+          type="button"
+          class="hidden flex-1 min-w-[60px] p-0.5 rounded-2xl hover:scale-105 text-buttonTextColor
+          bg-buttonColor3 border border-buttonBorderColor transition duration-300"
+        >
+          Serial
+        </button>
+      </div>
+    </div>
+
+    <!-- Name selection field -->
+    <div class="flex gap-3">
+      <label for="id_name">
+        {{ form.name.label }}
+      </label>
+      {{ form.name }}
+    </div>
+
+    <!-- Order By selection field -->
+    <div class="flex gap-3">
+      <label for="id_order_by">
+        {{ form.order_by.label }}
+      </label>
+      {{ form.order_by }}
+    </div>
+
+    <!-- Director selection field -->
+    <div class="flex gap-3">
+      <label for="id_director">
+        {{ form.director.label }}
+      </label>
+      {{ form.director }}
+    </div>
+
+    <!-- Release year field -->
+    <div class="flex flex-col gap-6">
+      <div class="hidden">
+        {{ form.year_start }}
+        {{ form.year_end }}
+      </div>
+
+      <div class="flex justify-between">
+        <span>Release Year</span>
+        <div>
+          <span id="year-start-value-container">1888</span>
+          <span>-</span>
+          <span id="year-end-value-container">2024</span>
+        </div>
+      </div>
+
+      <!-- Custom Range Slider for selecting Year -->
+      <div>
+        <div class="relative">
+          <!-- Left pointer (start of range) -->
+          <div
+            id="year-left-pointer"
+            class="hidden absolute left-0 -top-1 bg-sliderPointerColor
+            w-3.5 h-3.5 rounded transform rotate-45 cursor-pointer hover:scale-110"
+          ></div>
+
+          <!-- Range track -->
+          <div id="year-range-track" class="w-full bg-sliderColor rounded-xl h-2 cursor-pointer"></div>
+
+          <!-- Right pointer (end of range) -->
+          <div
+            id="year-right-pointer"
+            class="hidden absolute right-0 -top-1 bg-sliderPointerColor
+            w-3.5 h-3.5 rounded transform rotate-45 cursor-pointer hover:scale-110"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rate selection field -->
+    <div class="flex flex-col gap-6">
+      <div class="hidden">
+        {{ form.rate_start }}
+        {{ form.rate_end }}
+      </div>
+
+      <div class="flex justify-between">
+        <span>Rate</span>
+        <div>
+          <span id="rate-start-value-container">1.0</span>
+          <span>-</span>
+          <span id="rate-end-value-container">10.0</span>
+        </div>
+      </div>
+
+      <!-- Custom Range Slider for selecting Rate -->
+      <div>
+        <div class="relative">
+          <!-- Left pointer (start of range) -->
+          <div
+            id="rate-left-pointer"
+            class="hidden absolute left-0 -top-1 bg-sliderPointerColor
+            w-3.5 h-3.5 rounded transform rotate-45 cursor-pointer hover:scale-110"
+          ></div>
+
+          <!-- Range track -->
+          <div id="rate-range-track" class="w-full bg-sliderColor rounded-xl h-2 cursor-pointer"></div>
+
+          <!-- Right pointer (end of range) -->
+          <div
+            id="rate-right-pointer"
+            class="hidden absolute right-0 -top-1 bg-sliderPointerColor
+            w-3.5 h-3.5 rounded transform rotate-45 cursor-pointer hover:scale-110"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    type="submit"
+    id="form-submit-button"
+    class="flex flex-row-reverse justify-center items-center gap-4 font-semibold sm-lg:w-2/5 w-3/5 px-5 py-2 bg-buttonColor text-buttonTextColor
+    self-center mt-2 rounded-2xl hover:scale-105 transition duration-300"
+  >
+    <svg class="w-6 h-6 text-iconColor" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <g fill="currentColor">
+        <path d="m20 5.75h-6c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h6c.41 0 .75.34.75.75s-.34.75-.75.75z"/>
+        <path d="m17 8.75h-3c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h3c.41 0 .75.34.75.75s-.34.75-.75.75z"/>
+        <path d="m11.5 21.75c-5.65 0-10.25-4.6-10.25-10.25s4.6-10.25 10.25-10.25c.41 0 .75.34.75.75s-.34.75-.75.75c-4.83 0-8.75 3.93-8.75 8.75s3.92 8.75 8.75 8.75 8.75-3.93 8.75-8.75c0-.41.34-.75.75-.75s.75.34.75.75c0 5.65-4.6 10.25-10.25 10.25z"/>
+        <path d="m22.0004 22.7499c-.19 0-.38-.07-.53-.22l-2-2c-.29-.29-.29-.77 0-1.06s.77-.29 1.06 0l2 2c.29.29.29.77 0 1.06-.15.15-.34.22-.53.22z"/>
+      </g>
+    </svg>
+    Search
+  </button>
+</form>

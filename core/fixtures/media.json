@@ -1,0 +1,362 @@
+[
+  {
+    "model": "core.media",
+    "pk": 1,
+    "fields": {
+      "type": "movie",
+      "title": "Inception",
+      "slug": "inception",
+      "genre": [1, 6, 8],
+      "director": 1,
+      "top_cast": [2, 3, 4],
+      "duration": 148,
+      "IMDb": 8.8,
+      "country_of_production": "USA",
+      "release_year": "2010",
+      "description": "A thief who steals corporate secrets through dream-sharing technology.",
+      "image": "posters/inception.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 2,
+    "fields": {
+      "type": "serial",
+      "title": "Breaking Bad",
+      "slug": "breaking-bad",
+      "genre": [3, 8],
+      "director": 36,
+      "top_cast": [37, 38, 39],
+      "duration": 47,
+      "IMDb": 9.5,
+      "country_of_production": "USA",
+      "release_year": "2008",
+      "description": "A high school chemistry teacher turned methamphetamine producer.",
+      "image": "posters/breaking_bad.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 3,
+    "fields": {
+      "type": "movie",
+      "title": "The Dark Knight",
+      "slug": "the-dark-knight",
+      "genre": [1, 3, 8],
+      "director": 1,
+      "top_cast": [5, 6, 7],
+      "duration": 152,
+      "IMDb": 9.0,
+      "country_of_production": "USA",
+      "release_year": "2008",
+      "description": "Batman faces the Joker in a psychological and physical test of his abilities.",
+      "image": "posters/dark_knight.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 4,
+    "fields": {
+      "type": "serial",
+      "title": "Stranger Things",
+      "slug": "stranger-things",
+      "genre": [3, 6, 8, 9],
+      "director": 40,
+      "top_cast": [41, 42, 43],
+      "duration": 50,
+      "IMDb": 8.7,
+      "country_of_production": "USA",
+      "release_year": "2016",
+      "description": "A group of kids encounter strange events in their small town.",
+      "image": "posters/stranger_things.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 5,
+    "fields": {
+      "type": "movie",
+      "title": "Interstellar",
+      "slug": "interstellar",
+      "genre": [3, 4, 2],
+      "director": 1,
+      "top_cast": [8, 9, 10],
+      "duration": 169,
+      "IMDb": 8.6,
+      "country_of_production": "USA",
+      "release_year": "2014",
+      "description": "A team of explorers travel through a wormhole in space.",
+      "image": "posters/interstellar.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 6,
+    "fields": {
+      "type": "serial",
+      "title": "The Office",
+      "slug": "the-office",
+      "genre": [2],
+      "director": 44,
+      "top_cast": [45, 46, 47],
+      "duration": 22,
+      "IMDb": 8.9,
+      "country_of_production": "USA",
+      "release_year": "2005",
+      "description": "A mockumentary about office workers at Dunder Mifflin.",
+      "image": "posters/the_office.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 7,
+    "fields": {
+      "type": "movie",
+      "title": "Saving Private Ryan",
+      "slug": "saving-private-ryan",
+      "genre": [3],
+      "director": 11,
+      "top_cast": [12, 13, 14],
+      "duration": 169,
+      "IMDb": 8.6,
+      "country_of_production": "USA",
+      "release_year": "1998",
+      "description": "A group of U.S. soldiers go behind enemy lines to retrieve a paratrooper.",
+      "image": "posters/saving_private_ryan.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 8,
+    "fields": {
+      "type": "serial",
+      "title": "Game of Thrones",
+      "slug": "game-of-thrones",
+      "genre": [1, 3],
+      "director": 48,
+      "top_cast": [49, 50, 51],
+      "duration": 57,
+      "IMDb": 9.3,
+      "country_of_production": "USA",
+      "release_year": "2011",
+      "description": "Noble families vie for control of the Seven Kingdoms.",
+      "image": "posters/game_of_thrones.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 9,
+    "fields": {
+      "type": "movie",
+      "title": "Jurassic Park",
+      "slug": "jurassic-park",
+      "genre": [6, 8],
+      "director": 11,
+      "top_cast": [15, 16, 17],
+      "duration": 127,
+      "IMDb": 8.1,
+      "country_of_production": "USA",
+      "release_year": "1993",
+      "description": "Dinosaurs run amok in a theme park.",
+      "image": "posters/jurassic_park.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 10,
+    "fields": {
+      "type": "serial",
+      "title": "Friends",
+      "slug": "friends",
+      "genre": [2, 5],
+      "director": 52,
+      "top_cast": [53, 54, 55],
+      "duration": 22,
+      "IMDb": 8.9,
+      "country_of_production": "USA",
+      "release_year": "1994",
+      "description": "Six friends navigate life and relationships in New York.",
+      "image": "posters/friends.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 11,
+    "fields": {
+      "type": "movie",
+      "title": "Schindler's List",
+      "slug": "schindler's-list",
+      "genre": [3, 10],
+      "director": 11,
+      "top_cast": [18, 19, 20],
+      "duration": 195,
+      "IMDb": 9.0,
+      "country_of_production": "USA",
+      "release_year": "1993",
+      "description": "The story of Oskar Schindler's effort to save Jews during WWII.",
+      "image": "posters/schindlers_list.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 12,
+    "fields": {
+      "type": "serial",
+      "title": "Sherlock",
+      "slug": "sherlock",
+      "genre": [3, 8, 9],
+      "director": 56,
+      "top_cast": [57, 58, 59],
+      "duration": 90,
+      "IMDb": 9.1,
+      "country_of_production": "UK",
+      "release_year": "2010",
+      "description": "A modern update of the famous detective's adventures.",
+      "image": "posters/sherlock.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 13,
+    "fields": {
+      "type": "movie",
+      "title": "The Avengers",
+      "slug": "the-avengers",
+      "genre": [1, 6],
+      "director": 21,
+      "top_cast": [22, 23, 24],
+      "duration": 143,
+      "IMDb": 8.0,
+      "country_of_production": "USA",
+      "release_year": "2012",
+      "description": "Earth's mightiest heroes come together to stop Loki.",
+      "image": "posters/avengers.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 14,
+    "fields": {
+      "type": "serial",
+      "title": "The Crown",
+      "slug": "the-crown",
+      "genre": [3, 10],
+      "director": 60,
+      "top_cast": [61, 62, 63],
+      "duration": 60,
+      "IMDb": 8.6,
+      "country_of_production": "UK",
+      "release_year": "2016",
+      "description": "A biographical story about Queen Elizabeth II.",
+      "image": "posters/the_crown.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 15,
+    "fields": {
+      "type": "movie",
+      "title": "The Matrix",
+      "slug": "the-matrix",
+      "genre": [1, 6],
+      "director": 25,
+      "top_cast": [26, 27, 28],
+      "duration": 136,
+      "IMDb": 8.7,
+      "country_of_production": "USA",
+      "release_year": "1999",
+      "description": "A computer hacker learns the nature of reality.",
+      "image": "posters/matrix.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 16,
+    "fields": {
+      "type": "serial",
+      "title": "The Mandalorian",
+      "slug": "the-mandalorian",
+      "genre": [1, 6],
+      "director": 64,
+      "top_cast": [65, 66, 67],
+      "duration": 35,
+      "IMDb": 8.8,
+      "country_of_production": "USA",
+      "release_year": "2019",
+      "description": "A bounty hunter explores the galaxy post-Empire.",
+      "image": "posters/the_mandalorian.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 17,
+    "fields": {
+      "type": "movie",
+      "title": "Forrest Gump",
+      "slug": "forrest-gump",
+      "genre": [3, 5],
+      "director": 29,
+      "top_cast": [12, 30, 31],
+      "duration": 142,
+      "IMDb": 8.8,
+      "country_of_production": "USA",
+      "release_year": "1994",
+      "description": "The life and adventures of Forrest Gump.",
+      "image": "posters/forrest_gump.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 18,
+    "fields": {
+      "type": "serial",
+      "title": "House of Cards",
+      "slug": "house-of-cards",
+      "genre": [3],
+      "director": 68,
+      "top_cast": [69, 70, 30],
+      "duration": 50,
+      "IMDb": 8.7,
+      "country_of_production": "USA",
+      "release_year": "2013",
+      "description": "A ruthless politician navigates Washington's power corridors.",
+      "image": "posters/house_of_cards.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 19,
+    "fields": {
+      "type": "movie",
+      "title": "The Shawshank Redemption",
+      "slug": "the-shawshank-redemption",
+      "genre": [3],
+      "director": 32,
+      "top_cast": [33, 34, 35],
+      "duration": 142,
+      "IMDb": 9.3,
+      "country_of_production": "USA",
+      "release_year": "1994",
+      "description": "The story of two imprisoned men who bond over decades.",
+      "image": "posters/shawshank_redemption.jpg"
+    }
+  },
+  {
+    "model": "core.media",
+    "pk": 20,
+    "fields": {
+      "type": "serial",
+      "title": "Westworld",
+      "slug": "westworld",
+      "genre": [3, 6, 9],
+      "director": 71,
+      "top_cast": [72, 73, 74],
+      "duration": 57,
+      "IMDb": 8.5,
+      "country_of_production": "USA",
+      "release_year": "2016",
+      "description": "A futuristic park populated by androids leads to chaos and rebellion.",
+      "image": "posters/westworld.jpg"
+    }
+  }
+]

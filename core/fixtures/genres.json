@@ -1,0 +1,72 @@
+[
+    {
+        "model": "core.genre",
+        "pk": 1,
+        "fields": {
+            "name": "Action"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 2,
+        "fields": {
+            "name": "Comedy"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 3,
+        "fields": {
+            "name": "Drama"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 4,
+        "fields": {
+            "name": "Horror"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 5,
+        "fields": {
+            "name": "Romance"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 6,
+        "fields": {
+            "name": "Science Fiction"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 7,
+        "fields": {
+            "name": "Fantasy"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 8,
+        "fields": {
+            "name": "Thriller"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 9,
+        "fields": {
+            "name": "Mystery"
+        }
+    },
+    {
+        "model": "core.genre",
+        "pk": 10,
+        "fields": {
+            "name": "Documentary"
+        }
+    }
+]

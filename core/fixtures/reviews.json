@@ -1,0 +1,222 @@
+[
+  {
+    "model": "core.review",
+    "pk": 1,
+    "fields": {
+      "media": 1,
+      "user": 2,
+      "review_content": "An incredible movie with stunning visuals and a gripping storyline.",
+      "created_at": "2024-12-26T12:00:00Z",
+      "updated_at": "2024-12-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 2,
+    "fields": {
+      "media": 2,
+      "user": 3,
+      "review_content": "The performances were fantastic, and the plot was compelling from start to finish.",
+      "created_at": "2024-12-27T12:00:00Z",
+      "updated_at": "2024-12-27T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 3,
+    "fields": {
+      "media": 3,
+      "user": 4,
+      "review_content": "Although the movie had great action sequences, the story was a bit predictable.",
+      "created_at": "2024-12-28T12:00:00Z",
+      "updated_at": "2024-12-28T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 4,
+    "fields": {
+      "media": 4,
+      "user": 5,
+      "review_content": "The film’s pacing felt slow at times, but the characters were well-developed.",
+      "created_at": "2024-12-29T12:00:00Z",
+      "updated_at": "2024-12-29T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 5,
+    "fields": {
+      "media": 5,
+      "user": 6,
+      "review_content": "Visually mesmerizing, but the plot lacked depth in some areas.",
+      "created_at": "2024-12-30T12:00:00Z",
+      "updated_at": "2024-12-30T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 6,
+    "fields": {
+      "media": 6,
+      "user": 7,
+      "review_content": "A heartwarming story with brilliant performances, though the ending was too abrupt.",
+      "created_at": "2024-12-31T12:00:00Z",
+      "updated_at": "2024-12-31T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 7,
+    "fields": {
+      "media": 7,
+      "user": 8,
+      "review_content": "A cinematic masterpiece that blends incredible special effects with an emotional narrative.",
+      "created_at": "2024-12-20T12:00:00Z",
+      "updated_at": "2024-12-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 8,
+    "fields": {
+      "media": 8,
+      "user": 9,
+      "review_content": "The movie was entertaining, but some plot points felt underdeveloped.",
+      "created_at": "2024-12-19T12:00:00Z",
+      "updated_at": "2024-12-19T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 9,
+    "fields": {
+      "media": 9,
+      "user": 10,
+      "review_content": "The director’s vision was clear, but the movie dragged in the middle.",
+      "created_at": "2024-12-18T12:00:00Z",
+      "updated_at": "2024-12-18T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 10,
+    "fields": {
+      "media": 10,
+      "user": 11,
+      "review_content": "A great ensemble cast, but the pacing could have been better.",
+      "created_at": "2024-12-17T12:00:00Z",
+      "updated_at": "2024-12-17T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 11,
+    "fields": {
+      "media": 11,
+      "user": 2,
+      "review_content": "The film provided a fresh take on a familiar genre, offering both surprises and nostalgia.",
+      "created_at": "2024-12-16T12:00:00Z",
+      "updated_at": "2024-12-16T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 12,
+    "fields": {
+      "media": 12,
+      "user": 3,
+      "review_content": "While the visuals were stunning, the plot was a little too predictable for my taste.",
+      "created_at": "2024-12-15T12:00:00Z",
+      "updated_at": "2024-12-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 13,
+    "fields": {
+      "media": 13,
+      "user": 4,
+      "review_content": "An emotionally intense movie with unforgettable performances from the lead cast.",
+      "created_at": "2024-12-14T12:00:00Z",
+      "updated_at": "2024-12-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 14,
+    "fields": {
+      "media": 14,
+      "user": 5,
+      "review_content": "The film did an excellent job of blending humor and drama, keeping the audience engaged.",
+      "created_at": "2024-12-13T12:00:00Z",
+      "updated_at": "2024-12-13T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 15,
+    "fields": {
+      "media": 15,
+      "user": 6,
+      "review_content": "It had its moments, but overall, I felt the movie didn’t live up to the hype.",
+      "created_at": "2024-12-12T12:00:00Z",
+      "updated_at": "2024-12-12T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 16,
+    "fields": {
+      "media": 16,
+      "user": 7,
+      "review_content": "A gripping thriller that kept me on the edge of my seat until the very end.",
+      "created_at": "2024-12-11T12:00:00Z",
+      "updated_at": "2024-12-11T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 17,
+    "fields": {
+      "media": 17,
+      "user": 8,
+      "review_content": "Beautifully shot and well-acted, but the storyline didn’t quite resonate with me.",
+      "created_at": "2024-12-10T12:00:00Z",
+      "updated_at": "2024-12-10T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 18,
+    "fields": {
+      "media": 18,
+      "user": 9,
+      "review_content": "While the action scenes were amazing, the character development was lacking.",
+      "created_at": "2024-12-09T12:00:00Z",
+      "updated_at": "2024-12-09T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 19,
+    "fields": {
+      "media": 19,
+      "user": 10,
+      "review_content": "A highly thought-provoking film that leaves you reflecting long after the credits roll.",
+      "created_at": "2024-12-08T12:00:00Z",
+      "updated_at": "2024-12-08T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.review",
+    "pk": 20,
+    "fields": {
+      "media": 20,
+      "user": 11,
+      "review_content": "The movie's visuals were spectacular, but the character arcs felt rushed.",
+      "created_at": "2024-12-07T12:00:00Z",
+      "updated_at": "2024-12-07T12:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="flex items-center justify-center p-5">
+  <div class="flex w-11/12 md:w-4/5 rounded-sm">
+    <!-- Left Section -->
+    <figure
+      id="left"
+      class="hidden lg:block bg-cover bg-center w-full rounded-sm"
+      style="background-image: url('{% static 'register.webp' %}')"
+    ></figure>
+
+    <!-- Right Section -->
+    <section
+      id="right"
+      class="flex flex-col justify-start gap-5 bg-overlay2 w-full rounded-sm p-5"
+    >
+      <h1 class="font-bold text-3xl sm:text-4xl">Register</h1>
+
+      <!-- Register Form -->
+      <form method="post" enctype="multipart/form-data" class="flex flex-col gap-5">
+        {% csrf_token %}
+
+        <!-- Username Field -->
+        <div class="flex flex-col gap-2">
+          {{ form.username }}
+          {% if form.username.errors %}
+            <div class="text-textWarnColor">{{ form.username.errors }}</div>
+          {% else %}
+            <p class="text-textMutedColor">{{ form.username.help_text }}</p>
+          {% endif %}
+        </div>
+
+        <!-- First Name Field -->
+        <div>{{ form.first_name }}</div>
+
+        <!-- Last Name Field -->
+        <div>{{ form.last_name }}</div>
+
+        <!-- Email Field -->
+        <div>{{ form.email }}</div>
+
+        <!-- Password1 Field -->
+        <div class="flex flex-col gap-2 relative">
+          {{ form.password1 }}
+          <button
+            type="button"
+            id="eye-btn1"
+            class="absolute right-3 top-2 text-eyeIconColor hover:text-eyeIconHoverColor"
+          >
+            <!-- Eye Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-6 h-6 eye-open hidden"
+              id="eye-open1"
+            >
+              <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z" />
+              <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+            </svg>
+
+            <!-- Eye-Off Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-6 h-6 eye-off"
+              id="eye-off1"
+            >
+              <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z" />
+              <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+              <path d="M4 4l16 16" />
+            </svg>
+          </button>
+          <div>
+            {% if form.password1.errors %}
+              <div class="text-textWarnColor">{{ form.password1.errors }}</div>
+            {% else %}
+              <div class="text-textMutedColor">
+                <ul class="list-disc pl-5">
+                  {{ form.password1.help_text }}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Password2 Field -->
+        <div class="flex flex-col relative">
+          {{ form.password2 }}
+          <button
+            type="button"
+            id="eye-btn2"
+            class="absolute right-3 top-2 text-eyeIconColor hover:text-eyeIconHoverColor"
+          >
+            <!-- Eye Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-6 h-6 eye-open hidden"
+              id="eye-open2"
+            >
+              <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z" />
+              <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+            </svg>
+
+            <!-- Eye-Off Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-6 h-6 eye-off"
+              id="eye-off2"
+            >
+              <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z" />
+              <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+              <path d="M4 4l16 16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Image Field -->
+        <div class="flex flex-shrink-0 flex-wrap gap-2">
+          <span class="text-textMutedColor">Upload your image:</span>
+          <label id="avatar-label" for="id_avatar" class="cursor-pointer">
+            {{ form.avatar.label }}
+          </label>
+          <div class="hidden">
+            {{ form.avatar }}
+          </div>
+        </div>
+
+        <!-- Button Container -->
+        <div class="flex flex-col gap-2 justify-center items-center">
+          <button
+            type="submit"
+            class="font-semibold w-3/5 p-2 bg-buttonColor text-buttonTextColor rounded-2xl hover:scale-105 transition duration-300"
+          >
+            Submit
+          </button>
+          <p>
+            Already have an account? &nbsp;
+            <a href="{% url 'login' %}" class="text-linkColor font-bold underline">
+              Login
+            </a>
+          </p>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<script src="{% static 'js/classFuncs.js' %}"></script>
+<script src="{% static 'js/attributeFuncs.js' %}"></script>
+<script>
+  // Utility for toggling password visibility
+  function handleVisibilityToggle(buttonId, eyeOpenId, eyeOffId, passwordFieldId) {
+    const eyeOpen = document.getElementById(eyeOpenId);
+    const eyeOff = document.getElementById(eyeOffId);
+    const passwordField = document.getElementById(passwordFieldId);
+    const eyeBtn = document.getElementById(buttonId);
+
+    eyeBtn.addEventListener('click', () => {
+      toggleClass(eyeOpen, "hidden");
+      toggleClass(eyeOff, "hidden");
+      passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+    });
+  }
+
+  // Initialize visibility toggle for Password1 and Password2
+  handleVisibilityToggle('eye-btn1', 'eye-open1', 'eye-off1', 'id_password1');
+  handleVisibilityToggle('eye-btn2', 'eye-open2', 'eye-off2', 'id_password2');
+
+  // Update file input label dynamically
+  document.addEventListener('DOMContentLoaded', () => {
+    const fileInput = document.getElementById('id_avatar');
+    const fileLabel = document.getElementById('avatar-label');
+
+    fileInput.addEventListener('change', () => {
+      const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Choose a file';
+      fileLabel.textContent = fileName;
+    });
+  });
+</script>
+{% endblock %}

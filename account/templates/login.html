@@ -1,0 +1,135 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block content %}
+  <div class="flex items-center justify-center min-h-screen p-5">
+    <div class="flex w-11/12 md:w-4/5 rounded-sm min-h-[90vh]">
+      <!-- left section -->
+      <figure
+        id="left"
+        class="hidden lg:block w-full bg-cover bg-center rounded-sm"
+        style="background-image: url('{% static 'login.webp' %}')"
+      ></figure>
+    
+      <!-- right section -->
+      <section
+        id="right"
+        class="flex flex-col justify-start gap-10 bg-overlay2 w-full rounded-sm p-5"
+      >
+        {% include 'message.html' %}
+        <h1 class="font-bold text-3xl sm:text-4xl">Login</h1>
+        <!-- login form -->
+        <form method="post" action="{% url 'login' %}" class="flex flex-col gap-5">
+          {% csrf_token %}
+          <!-- Username field -->
+          <div class="flex flex-col gap-2">
+            <label class="text-textMutedColor" for="username">Username</label>
+            <input
+              type="text"
+              required
+              name="username"
+              id="username"
+              class="text-inputTextColor focus:outline-none border border-inputBorderColor
+              focus:border-inputFocusColor font-normal h-10 rounded pl-3 bg-inputColor"
+            />
+          </div>
+    
+          <!-- Password field -->
+          <div class="flex flex-col gap-2 relative">
+            <label class="text-textMutedColor" for="password">Password</label>
+            <input
+              type="password"
+              required
+              name="password"
+              id="password"
+              class="text-inputTextColor focus:outline-none border border-inputBorderColor
+              focus:border-inputFocusColor font-normal h-10 rounded pl-3 pr-10 bg-inputColor"
+            />
+            <button
+              type="button"
+              id="eye-btn"
+              class="absolute right-3 top-10 text-eyeIconColor hover:text-eyeIconHoverColor"
+            >
+              <!-- Eye Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                   class="w-6 h-6 eye-open hidden" id="eye-open">
+                <!-- Outer eye -->
+                <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z"/>
+    
+                <!-- Inner eye -->
+                <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+              </svg>
+    
+              <!-- Eye-Off Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 eye-off" id="eye-off">
+                <!-- Outer eye -->
+                <path d="M2 12c2.5-4.5 6.5-7.5 10-7.5s7.5 3 10 7.5c-2.5 4.5-6.5 7.5-10 7.5S4.5 16.5 2 12z"/>
+    
+                <!-- Inner eye -->
+                <path d="M9 12a3 3 0 016 0 3 3 0 01-6 0z" />
+    
+                <!-- Strikethrough line -->
+                <path d="M4 4l16 16" />
+              </svg>
+            </button>
+          </div>
+    
+          <!-- Button container -->
+          <div class="flex flex-col gap-2 justify-center items-center">
+            <button
+              type="submit"
+              class="font-semibold w-3/5 p-2
+              bg-buttonColor
+              text-buttonTextColor
+              rounded-2xl hover:scale-105
+              transition duration-300"
+            >
+              Login
+            </button>
+            <p>
+              Don't have an account? &nbsp;
+              <a
+                href="{% url 'register' %}"
+                class="text-linkColor font-bold underline"
+                >Register</a
+              >
+            </p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+  <script src="{% static 'js/classFuncs.js' %}"></script>
+  <script src="{% static 'js/attributeFuncs.js' %}"></script>
+  <script>
+
+    // Script to make the message box hidden when close button is pressed
+    if (document.getElementById("message-box")) {
+        const messageBox = document.getElementById("message-box");
+        const closeNotifBtn = document.getElementById("close-notif-btn");
+        
+          closeNotifBtn.addEventListener("click", () => {toggleClass(messageBox, "hidden");});
+    }
+    //end
+
+
+    // Script to handle the visibility of password fields in a form.
+    const eyeOpen = document.getElementById("eye-open");
+    const eyeClose = document.getElementById("eye-off");
+    const passwordField = document.getElementById("password");
+    const eyeBtn = document.getElementById("eye-btn");
+  
+    eyeBtn.addEventListener("click", () => {
+      toggleClass(eyeOpen, "hidden");
+      toggleClass(eyeClose, "hidden");
+      
+      if (attributeValueChecker(passwordField, "type", "password")) {
+        attributeValueSetter(passwordField, "type", "text");
+      } else {
+        attributeValueSetter(passwordField, "type", "password");
+      }
+    });
+    //end
+
+  </script>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+  {% include 'nav.html' %}
+
+  <main class="flex gap-3 mt-3 max-lg:flex-col">
+
+    <section class="bg-overlay2 p-5 pt-8 rounded-xl lg:sticky lg:top-0 lg:min-w-[250px] lg:w-1/4 lg:h-screen">
+      {% include 'search_form.html' %}
+    </section>
+
+    <div class="flex flex-col lg:w-3/4">
+      <div class="flex flex-col">
+        {% for media in media_list %}
+          {% include 'media_card.html' %}
+          <a
+              href="{% url 'media_detail' media.slug %}"
+              class="flex flex-row-reverse items-center gap-2 self-end p-1 rounded-xl
+              text-buttonTextColor bg-buttonColor transform -translate-y-4 -translate-x-5
+               transition hover:scale-105 duration-200">
+            <svg class="w-6 h-6 text-iconColor flex-shrink-0" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <path d="m6 7c0-.27614.22386-.5.5-.5h3c.27614 0 .5.22386.5.5s-.22386.5-.5.5h-3c-.27614 0-.5-.22386-.5-.5z"/>
+                <path d="m6.5 8.5c-.27614 0-.5.22386-.5.5s.22386.5.5.5h2c.27614 0 .5-.22386.5-.5s-.22386-.5-.5-.5z"/>
+                <path d="m2.00001 8c0-3.31371 2.6863-6 6-6 3.31369 0 5.99999 2.68629 5.99999 6 0 3.3137-2.6863 6-5.99999 6-1.09362 0-2.12012-.293-3.00383-.805l-2.33805.7793c-.17596.0587-.36993.0151-.50391-.1131-.13397-.1283-.18592-.3202-.13497-.4986l.71161-2.4906c-.46606-.8534-.73085-1.83243-.73085-2.872zm6-5c-2.76142 0-5 2.23858-5 5 0 .93308.25512 1.80506.69912 2.5517.07039.1183.08884.2605.05101.3929l-.50895 1.7813 1.65819-.5527c.14261-.0476.29905-.0284.42598.0521.77318.4906 1.68997.7747 2.67465.7747 2.76139 0 4.99999-2.2386 4.99999-5 0-2.76142-2.2386-5-4.99999-5z"/>
+              </g>
+            </svg>
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="flex justify-center items-center gap-1.5 xxs:gap-4 p-5">
+        {% include 'paginator.html' %}
+      </div>
+
+    </div>
+
+
+  </main>
+  <script src="{% static 'js/classFuncs.js' %}"></script>
+  <script src="{% static 'js/attributeFuncs.js' %}"></script>
+  <script src="{% static 'js/sliderFuncs.js' %}"></script>
+  <script>
+
+    // Script for handling the SideMenu
+    const sideMenu = document.getElementById('side-menu')
+    const hamburgerBtn = document.getElementById('hamburger-btn')
+    const closeMenuBtn = document.getElementById('close-menu-btn')
+    const backDrop = document.getElementById('backdrop')
+
+    const navList = document.getElementById('nav-list')
+
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', () => {
+          removeClass(sideMenu, 'translate-x-full')
+          removeClass(backDrop, 'opacity-0')
+          addClass(navList, 'hidden')
+      })
+    }
+
+    if (closeMenuBtn){
+      closeMenuBtn.addEventListener('click', () => {
+          addClass(sideMenu, 'translate-x-full')
+          addClass(backDrop, 'opacity-0')
+          removeClass(navList, 'hidden')
+      })
+    }
+    //end
+
+    // Script for handling type selection
+    const movie = document.getElementById('movie')
+    const serial = document.getElementById('serial')
+    const typeField = document.getElementById('type-field')
+
+    // Load the cached style if exist
+    const movieClasses = sessionStorage.getItem('movieButtonClasses');
+    if (movieClasses) {attributeValueSetter(movie, 'class', movieClasses)}
+
+    const serialClasses = sessionStorage.getItem('serialButtonClasses');
+    if (serialClasses) {attributeValueSetter(serial, 'class', serialClasses)}
+
+    // Show the buttons after the styles are applied
+    removeClass(movie, 'hidden')
+    removeClass(serial, 'hidden')
+
+
+    // Add a toggle functionality for the Movie button
+    movie.addEventListener("click", () => {
+        if (hasClass(movie, 'bg-buttonColor2')) {
+            // If it's already active (highlighted), remove the active state (deselect)
+            removeClass(movie, 'bg-buttonColor2')
+            addClass(movie, 'bg-buttonColor3')
+            typeField.value = ''; // Reset the value in typeField
+        } else {
+            // Otherwise, highlight Movie and deselect Serial
+            addClass(movie, 'bg-buttonColor2')
+            removeClass(movie, 'bg-buttonColor3')
+
+            // Unhighlight Serial
+            removeClass(serial, 'bg-buttonColor2')
+            addClass(serial, 'bg-buttonColor3')
+
+            // Set the typeField value to 'movie'
+            typeField.value = 'movie';
+        }
+    });
+
+    // Add a toggle functionality for the Serial button
+    serial.addEventListener("click", () => {
+        if (hasClass(serial, 'bg-buttonColor2')) {
+            // If it's already active (highlighted), remove the active state (deselect)
+            removeClass(serial, 'bg-buttonColor2')
+            addClass(serial, 'bg-buttonColor3')
+            typeField.value = ''; // Reset the value in typeField
+        } else {
+            // Otherwise, highlight Serial and deselect Movie
+            addClass(serial, 'bg-buttonColor2')
+            removeClass(serial, 'bg-buttonColor3')
+
+            // Unhighlight Serial
+            removeClass(movie, 'bg-buttonColor2')
+            addClass(movie, 'bg-buttonColor3')
+
+            // Set the typeField value to 'serial'
+            typeField.value = 'serial';
+        }
+    });
+    // end
+
+    // Script for handling display of slider
+    const yearStartInput = document.getElementById('year-start-input')
+    const yearEndInput = document.getElementById('year-end-input')
+    const yearLeftPointer = document.getElementById('year-left-pointer');
+    const yearRightPointer = document.getElementById('year-right-pointer');
+    const yearRangeTrack = document.getElementById('year-range-track');
+    const yearStartValueContainer = document.getElementById('year-start-value-container');
+    const yearEndValueContainer = document.getElementById('year-end-value-container');
+    const yearDefaultStartValue =  parseFloat(yearStartValueContainer.innerText)
+    const yearDefaultEndValue = parseFloat(yearEndValueContainer.innerText)
+
+    const rateStartInput = document.getElementById('rate-start-input')
+    const rateEndInput = document.getElementById('rate-end-input')
+    const rateLeftPointer = document.getElementById('rate-left-pointer');
+    const rateRightPointer = document.getElementById('rate-right-pointer');
+    const rateRangeTrack = document.getElementById('rate-range-track');
+    const rateStartValueContainer = document.getElementById('rate-start-value-container');
+    const rateEndValueContainer = document.getElementById('rate-end-value-container');
+    const rateDefaultStartValue =  parseFloat(rateStartValueContainer.innerText)
+    const rateDefaultEndValue = parseFloat(rateEndValueContainer.innerText)
+
+    let yearIsDraggingLeftPointer = false;
+    let yearIsDraggingRightPointer = false;
+    let rateIsDraggingLeftPointer = false;
+    let rateIsDraggingRightPointer = false;
+
+    // Load the cached style if exist
+    const yearLeftPointerTransform = sessionStorage.getItem('yearLeftPointerTransform')
+    if (yearLeftPointerTransform) {yearLeftPointer.style.transform = yearLeftPointerTransform}
+
+    const yearRightPointerTransform = sessionStorage.getItem('yearRightPointerTransform')
+    if (yearRightPointerTransform) {yearRightPointer.style.transform = yearRightPointerTransform}
+
+    const rateLeftPointerTransform = sessionStorage.getItem('rateLeftPointerTransform')
+    if (rateLeftPointerTransform) {rateLeftPointer.style.transform = rateLeftPointerTransform}
+
+    const rateRightPointerTransform = sessionStorage.getItem('rateRightPointerTransform')
+    if (rateRightPointerTransform) {rateRightPointer.style.transform = rateRightPointerTransform}
+
+    // Show the pointers after the styles are applied
+    removeClass(yearLeftPointer, 'hidden')
+    removeClass(yearRightPointer, 'hidden')
+    removeClass(rateLeftPointer, 'hidden')
+    removeClass(rateRightPointer, 'hidden')
+
+    // Set up the sliders
+    setupRangeSlider(yearStartInput, yearEndInput, yearLeftPointer, yearRightPointer,
+        yearRangeTrack, yearStartValueContainer, yearEndValueContainer, yearDefaultStartValue,
+        yearDefaultEndValue, yearIsDraggingLeftPointer, yearIsDraggingRightPointer, 0)
+
+    setupRangeSlider(rateStartInput, rateEndInput, rateLeftPointer, rateRightPointer,
+        rateRangeTrack, rateStartValueContainer, rateEndValueContainer, rateDefaultStartValue,
+        rateDefaultEndValue, rateIsDraggingLeftPointer, rateIsDraggingRightPointer, 1)
+    //end
+
+    // Script for caching some styles
+    const formSubmitButton = document.getElementById('form-submit-button')
+
+    // Save button styles when form button is clicked
+    formSubmitButton.addEventListener('click', () => {
+        // Save styles to sessionStorage
+        sessionStorage.setItem('movieButtonClasses', movie.className);
+        sessionStorage.setItem('serialButtonClasses', serial.className);
+        sessionStorage.setItem('yearLeftPointerTransform', yearLeftPointer.style.transform)
+        sessionStorage.setItem('yearRightPointerTransform', yearRightPointer.style.transform)
+        sessionStorage.setItem('rateLeftPointerTransform', rateLeftPointer.style.transform)
+        sessionStorage.setItem('rateRightPointerTransform', rateRightPointer.style.transform)
+    });
+  // end
+
+
+  </script>
+
+{% endblock %}

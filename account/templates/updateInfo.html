@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="flex items-center justify-center min-h-screen p-6">
+    <div class="flex flex-col justify-start gap-5 bg-overlay2 w-full max-w-xl rounded-xl p-5">
+      <h1 class="font-bold text-2xl sm:text-3xl">Update Info</h1>
+
+      <!-- update info form -->
+      <form method="post" enctype="multipart/form-data" class="flex flex-col gap-5">
+        {% csrf_token %}
+
+        <!-- username field -->
+        <div class="flex flex-col gap-2">
+          {{ form.username }}
+          {% if form.username.errors %}
+            <div class="text-textWarnColor">{{ form.username.errors }}</div>
+          {% else %}
+            <p class="text-textMutedColor">{{ form.username.help_text }}</p>
+          {% endif %}
+        </div>
+
+        <!-- firstname field -->
+        <div>{{ form.first_name }}</div>
+
+        <!-- lastname field -->
+        <div>{{ form.last_name }}</div>
+
+        <!-- email field -->
+        <div>{{ form.email }}</div>
+
+        <!-- image field -->
+        <div class="flex flex-shrink-0 flex-wrap gap-2">
+          <span class="text-textMutedColor">Upload your image:</span>
+          <label id="avatar-label" for="id_avatar" class="cursor-pointer">{{ form.avatar.label }}</label>
+          <div class="hidden">
+            {{ form.avatar }}
+          </div>
+        </div>
+
+        <!-- button container -->
+        <div class="flex flex-col gap-2 justify-center items-center">
+          <button
+            type="submit"
+            class="font-semibold w-3/5 p-2
+            bg-buttonColor
+            text-buttonTextColor
+            rounded-2xl hover:scale-105
+            transition duration-300"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    // Script to dynamically update the text of a label associated with the file input
+    // when a user selects a file
+    document.addEventListener('DOMContentLoaded', function () {
+        // Get the file input and the label
+        const fileInput = document.getElementById('id_avatar');
+        const fileLabel = document.getElementById('avatar-label');
+
+        // Listen for file selection
+        fileInput.addEventListener('change', function () {
+            // Get the selected file name or default text
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Choose a file';
+            // Update the label text
+            fileLabel.textContent = fileName;
+        });
+    });
+    //end
+  </script>
+{% endblock %}
